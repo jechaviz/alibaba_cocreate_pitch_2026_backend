@@ -58,6 +58,10 @@ fn run(args []string) !string {
 			export := app.evidence_export(product_id)!
 			return alibaba_cocreate_pitch_2026.evidence_json(export)
 		}
+		'competitive-edge', 'moat' {
+			export := app.competitive_edge_export()
+			return alibaba_cocreate_pitch_2026.competitive_edge_json(export)
+		}
 		else {
 			return error('unknown command `${command}`')
 		}
@@ -100,6 +104,8 @@ fn print_help() {
 	println('  risk [--product id] [--out path]')
 	println('  roi [--product id] [--out path]')
 	println('  evidence [--product id] [--out path]')
+	println('  competitive-edge [--out path]')
+	println('  moat [--out path]')
 	println('')
 	println('Options:')
 	println('  --profile sample')

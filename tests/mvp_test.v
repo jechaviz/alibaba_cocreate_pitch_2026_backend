@@ -51,6 +51,32 @@ fn test_evidence_export_is_filterable_and_json_rendered() {
 	assert !json.contains('modular-led-lamp')
 }
 
+fn test_competitive_edge_scores_expected_alternatives() {
+	app := make_app()
+	export := app.competitive_edge_export()
+	ids := export.alternatives.map(it.id)
+	assert export.dimensions.len == 6
+	assert ids.contains('accio-work')
+	assert ids.contains('spreadsheet-sourcing')
+	assert ids.contains('search-only-tool')
+	assert ids.contains('generic-ai-agent')
+	assert ids.contains('ecommerce-research-tool')
+	assert export.summary.winner == 'accio-work'
+	assert export.summary.runner_up == 'ecommerce-research-tool'
+	assert export.summary.advantage_points >= 20
+}
+
+fn test_competitive_edge_json_exposes_moat_dimensions() {
+	app := make_app()
+	export := app.competitive_edge_export()
+	json := alibaba_cocreate_pitch_2026.competitive_edge_json(export)
+	assert json.contains('"landed_cost_depth"')
+	assert json.contains('"supplier_evidence"')
+	assert json.contains('"accio_workflow_fit"')
+	assert json.contains('"time_to_buy_plan"')
+	assert json.contains('"recommended_proof"')
+}
+
 fn test_sample_fixture_is_present_for_demo_context() {
 	path := os.join_path(os.getwd(), 'data', 'sample_catalog.json')
 	assert os.exists(path)
